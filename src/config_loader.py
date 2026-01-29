@@ -15,7 +15,7 @@ def load_app_config(
     if not Path(designs_yaml).exists():
         raise FileNotFoundError(f"Config file {designs_yaml} not found")
 
-    data = yaml.safe_load(Path(designs_yaml).read_text()) or {}
+    data = yaml.safe_load(Path(designs_yaml).read_text(encoding="utf-8")) or {}
     # print(data.get("build_KG", {}))
     # Build AppConfig from YAML structure
     cfg = AppConfig(

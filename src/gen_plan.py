@@ -157,7 +157,7 @@ def gen_plan():
             rtl_knowledge,
             context_summarizer,  # Pass the context_summarizer
         )
-        with open(Path(saver.logdir) / 'nl_plans.txt', 'w') as f:
+        with open(Path(saver.logdir) / 'nl_plans.txt', 'w',  encoding="cp1252", errors="replace") as f:
             c = 1
             for signal_name, plans in nl_plans.items():
                 f.write(f'Signal {signal_name}:\n')
